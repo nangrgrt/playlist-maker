@@ -7,41 +7,34 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.rememberNavController
+import com.google.gson.Gson
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.yandex.practicum.playlistmaker.ui.navigation.PlaylistHost
 import ru.yandex.practicum.playlistmaker.ui.theme.PlaylistMakerTheme
+import ru.yandex.practicum.playlistmaker.ui.view_model.SearchViewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val searchViewModel: SearchViewModel by viewModel()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             PlaylistMakerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                    PlaylistHost(
+                        modifier = Modifier.padding(innerPadding),
+                        navController = rememberNavController(),
+                        gson = remember { Gson() },
+                        startDestination = "main",
+                        searchViewModel = searchViewModel
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    PlaylistMakerTheme {
-        Greeting("Android")
     }
 }
